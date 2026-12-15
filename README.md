@@ -42,7 +42,8 @@ binaries on x86_64).
 Install on any of eight distributions with one command:
 
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/Trendorin/yami/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/dagyepong/yami/main/install.sh)
+
 ```
 
 Everything it does and its flags: [Installation](#installation).

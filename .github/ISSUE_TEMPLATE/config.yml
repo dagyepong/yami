@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Configuration reference
+    url: https://github.com/Trendorin/yami/blob/main/docs/CONFIG.md
+    about: Every shell setting, bar module and keybinding documented
+  - name: Security model
+    url: https://github.com/Trendorin/yami/blob/main/docs/SECURITY.md
+    about: Permissions, sockets, portals and signed updates

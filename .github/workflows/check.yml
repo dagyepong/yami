@@ -1,0 +1,44 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+# third-party actions are pinned to a commit (a moved tag cannot change what runs); dependabot bumps them
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: system libraries and fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libxkbcommon-dev libpam0g-dev pkg-config fontconfig fonts-dejavu-core
+          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: shell
+      - name: clippy (-D warnings)
+        run: cargo clippy --locked --workspace --all-targets --manifest-path shell/Cargo.toml -- -D warnings
+      - run: tools/check.sh
+  nix:
+    # flake.nix and nix/: the package builds from Cargo.lock in the Nix sandbox and the NixOS module
+    # evaluates (docs/PACKAGING.md). The official nixos/nix image, pinned by digest: no third-party
+    # action and no install script piped into a shell
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: nix flake check
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src \
+            nixos/nix:2.35.4@sha256:f159a58f390677f41e8e900a74b6e2f9c7f27b364122ae6acf7a652ce6c551c0 \
+            sh -c 'git config --global --add safe.directory /src 2>/dev/null; nix --extra-experimental-features "nix-command flakes" flake check -L --show-trace'

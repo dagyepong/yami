@@ -1,0 +1,13 @@
+// niri's config: yours. yami adds itself with the one include line below: its niri look, keys,
+// window rules, colours and screens, written by the shell into ~/.config/yami/niri (each part can be
+// switched off in yami's settings → system → niri). What you write after that line wins.
+// The niri wiki: https://yalter.github.io/niri/Configuration:-Introduction
+
+// yami: its niri look, keys, window rules, colours and screens (~/.config/yami/niri).
+// What you write below wins. `yami niri disconnect` takes these lines out.
+include optional=true "~/.config/yami/niri/yami.kdl"
+
+// ─── your settings ─────────────────────────────────────────────────────────
+// for example:
+//   input { keyboard { repeat-rate 30; } }
+//   binds { Mod+Return { spawn "foot"; } }

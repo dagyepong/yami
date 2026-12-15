@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=yami
+Comment=The yami shell, for a Wayland session whose config does not start it yet
+Exec=yami-shell autostart
+OnlyShowIn=niri;Hyprland;sway;
+NoDisplay=true

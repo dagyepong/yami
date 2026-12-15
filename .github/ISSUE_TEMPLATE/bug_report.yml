@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a bug or crash in yami
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please attach the archive from `yami report` whenever possible — it collects versions, logs, compositor info and config without secrets.
+  - type: dropdown
+    id: compositor
+    attributes:
+      label: Wayland compositor
+      options:
+        - niri
+        - yami-niri
+        - Hyprland
+        - sway
+        - Other wlroots (labwc, Wayfire, river…)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: yami version & distro
+      placeholder: "e.g. yami 3.1.0, Arch Linux / Fedora 43"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. Observe …
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / `yami report` / screenshots
+      description: Paste output of `yami doctor` or drag-and-drop your `yami report` archive here.

@@ -1,0 +1,26 @@
+[package]
+name = "yami-px"
+# своя версия, не VERSION шелла: модули (yami-files, yami-view, …) берут библиотеку по тегу
+# px-vX.Y.Z этого репозитория, и новая версия нужна, только когда меняется то, чем они пользуются
+version = "3.0.1"
+edition = "2021"
+description = "Canvas, styles, fonts, theme and immediate-mode UI shared by the yami shell and its modules"
+license = "MIT"
+repository = "https://github.com/Trendorin/yami"
+publish = false
+
+[features]
+# SVG-иконки (resvg): модули без системных значков (yami-greet, yami-play, yami-shot) могут выключить default-features
+default = ["svg"]
+svg = ["dep:resvg", "dep:flate2"]
+# Tiny5 внутри бинаря (+0.4 МБ): модуль в чужой системе рисует пиксельный вид и без установленного шрифта
+tiny5 = []
+
+[dependencies]
+ab_glyph = "0.2"
+resvg = { version = "0.45", default-features = false, optional = true }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"], optional = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde = "1"
+serde_json = "1"
+libc = "0.2"

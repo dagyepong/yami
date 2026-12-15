@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an improvement or new integration for yami
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the workflow or pain point you ran into.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work in yami's pixel-art UI, CLI or settings?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - yami-shell (bar, popups, control center, settings, widgets)
+        - Compositor integration (niri / Hyprland / sway / wlroots)
+        - yami-agents (polkit, screencast, global shortcuts, automount)
+        - Installer / Packaging / Nix
+        - Documentation / Translations
